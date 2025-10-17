@@ -1,0 +1,61 @@
+const presents = [
+  { name: "Micro-ondas 20L", price: 499.90 },
+  { name: "AirFryer 4L", price: 249.90 },
+  { name: "Sanduicheira", price: 79.90 },
+  { name: "Kit talher 24 peças", price: 79.90 },
+  { name: "Jogo de Panelas 8 peças", price: 679.90 },
+  { name: "Kit Utensílios De Silicone 19 peças", price: 89.90 },
+  { name: "Jogo De Copos 6 Copos", price: 39.90 },
+  { name: "Varal De Chão", price: 79.90 },
+  { name: "Jogo De Toalhas De Banho 4 peças", price: 139.90 },
+  { name: "Garrafa de Café", price: 50.00 },
+  { name: "Jarra de Suco", price: 15.00 },
+  { name: "Jogo De prato", price: 134.90 },
+  { name: "Jogo de xícaras", price: 58.80 },
+  { name: "Escorredor de louça", price: 47.90 },
+  { name: "Tábua de corte 3", price: 43.90 },
+  { name: "Kit Pano de prato", price: 30.00 },
+  { name: "Cestos Organizadores", price: 36.99 },
+  { name: "Vassoura/Pá/Rodo", price: 73.90 },
+  { name: "Jogo de Cama", price: 185.90 },
+  { name: "Travesseiros", price: 50.00 },
+  { name: "Lençol", price: 35.90 },
+  { name: "Televisão", price: 1255.00 },
+  { name: "Liquidificador", price: 129.90 },
+  { name: "Ventilador", price: 199.90 },
+  { name: "Batedeira", price: 86.90 },
+  { name: "Purificador de Água", price: 619.90 },
+  { name: "Lixeiras (2)", price: 73.00 },
+  { name: "Cortinas (3)", price: 189.90 },
+  { name: "Kit Varão Para Cortina", price: 99.90 },
+  { name: "Sofá", price: 999.90 }
+];
+
+const listContainer = document.getElementById("present-list");
+const modal = document.getElementById("modal");
+const closeModal = document.getElementById("close-modal");
+const form = document.getElementById("gift-form");
+const presentNameEl = document.getElementById("present-name");
+let selectedIndex = null;
+
+function renderPresents() {
+  presents.forEach((item, index) => {
+    const gifted = localStorage.getItem(`gift-${index}`);
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <img src="https://via.placeholder.com/300x200?text=${encodeURIComponent(item.name)}" />
+      <h3>${item.name}</h3>
+      <p>R$ ${item.price.toFixed(2)}</p>
+      <button ${gifted ? "disabled" : ""} data-index="${index}">
+        ${gifted ? "Já presenteado" : "Quero presentear"}
+      </button>
+    `;
+    listContainer.appendChild(card);
+  });
+}
+
+listContainer.addEventListener("click", function (e) {
+  if (e.target.tagName === "BUTTON" && !e.target.disabled) {
+    selectedIndex = e.target.dataset.index;
+    presentNameEl.textContent = presents[selectedIndex].name;

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Presentes Casamento Nicoly & Luis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Lista de Presentes – Casamento Nicoly & Luis</h1>
+    <p>Estamos muito felizes em compartilhar esse momento tão especial com você.<br />
+    Criamos essa lista com carinho para nos ajudar a montar nosso novo lar.<br />
+    Fique à vontade para escolher um presente. E, se preferir, pode presentear de forma anônima!<br /><br />
+    Com carinho,<br />
+    <strong>Nicoly & Luis</strong></p>
+  </header>
+
+  <main id="present-list"></main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <h2>Presentear</h2>
+      <p id="present-name"></p>
+      <form id="gift-form">
+        <label for="name">Seu nome:</label>
+        <input type="text" id="name" placeholder="Seu nome" />
+
+        <label for="message">Mensagem (opcional):</label>
+        <textarea id="message" placeholder="Escreva uma mensagem..."></textarea>
+
+        <label><input type="checkbox" id="anon" /> Desejo presentear anonimamente</label>
+
+        <div class="bank-info">
+          <h3>Dados para transferência</h3>
+          <p><strong>Nome:</strong> Luis Eduardo Fonseca Barbosa</p>
+          <p><strong>Banco:</strong> NuBank</p>
+          <p><strong>Tipo:</strong> Conta Corrente</p>
+          <p><strong>Agência:</strong> 0001</p>
+          <p><strong>Conta:</strong> 42472810-4</p>
+          <p><strong>CPF:</strong> 471.807.088-01</p>
+        </div>
+
+        <button type="submit">Confirmar presente</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
